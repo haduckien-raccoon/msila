@@ -1,0 +1,23 @@
+# Đặt dữ liệu ở đây
+
+Dữ liệu **không** nằm trên GitHub. Phải có dữ liệu trong thư mục này thì mới train được; script kiểm tra số ảnh theo Bảng 3 của paper và dừng nếu thiếu.
+
+| Thư mục | Nội dung | Cách lấy |
+|---|---|---|
+| `mvtec_ad_2/` | MVTec AD 2, 8 nhóm | Tải tại [mvtec.com](https://www.mvtec.com/research-teaching/datasets/mvtec-ad-2), rồi `python scripts/prepare_data.py --archives <thư mục chứa các file .tar.gz>` |
+| `dtd/` | DTD, kết cấu cho DEV-select | `python scripts/prepare_data.py --assets` |
+| `anomaly_library/` | Mảnh lỗi của ISVL++ | cùng lệnh trên |
+| `synthetic/` | 1.024 ảnh lỗi mỗi nhóm | `python scripts/make_synthetic.py` |
+
+Mỗi nhóm là một file nén tên `<nhóm>.tar.gz` (`can.tar.gz`, `fabric.tar.gz`, ...). Sau khi giải nén:
+
+```text
+data/mvtec_ad_2/can/
+├── train/good/000_regular.png ...
+├── validation/good/...
+├── test_public/good/...
+├── test_public/bad/000_regular.png ...
+├── test_public/ground_truth/bad/000_regular_mask.png ...
+├── test_private/000_regular.png ...
+└── test_private_mixed/000_mixed.png ...
+```

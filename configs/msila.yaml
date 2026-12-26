@@ -1,0 +1,44 @@
+# Cấu hình DUY NHẤT của MSILA. Notebook và script không có tham số nào ghi đè file này.
+
+# Giá trị được ghi trong paper. Bị khoá trong msila/config.py: sửa một số là chương trình dừng.
+paper:
+  tile_size: 512              # Bảng 2
+  tile_stride: 384            # Bảng 2 (chồng lấn 128)
+  context_size: 768           # Bảng 2
+  context_input: 512          # Bảng 2
+  encoder: dinov3_vitb16      # Bảng 2, đóng băng
+  encoder_dim: 768            # Bảng 2
+  patch_size: 16              # Mục III-A
+  blocks: [4, 8, 12]          # Bảng 2
+  adapter_r: 128              # Bảng 2
+  adapter_d: 512              # Bảng 2
+  fusion_dim: 64              # Bảng 2 (64 x 32 x 32)
+  synthetic_per_category: 1024          # Mục III-E, Bảng 3
+  area_bands: [[4, 32], [33, 128], [129, 2048]]   # Bảng 2, mỗi dải 1/3
+  epochs: 20                  # Bảng 2
+  optimizer: AdamW            # Bảng 2
+  learning_rate: 0.001        # Bảng 2
+  batch_size: 64              # Bảng 2
+  seeds: [101, 202, 303]      # Bảng 2
+  dev_tile: 1024              # Mục IV-B
+  dev_overlap: 0.2            # Mục IV-B (danh nghĩa 20%)
+  dev_alpha: [0.4, 0.9]       # Mục IV-B
+  dev_blobs: [1, 3]           # Mục IV-B
+  dev_area: [0.001, 0.1]      # Mục IV-B
+  max_fpr: 0.05               # Công thức (11)
+
+# Chi tiết triển khai mà paper KHÔNG ghi giá trị. Xem mục "Paper chưa nêu" trong README.
+# Phải chốt trước khi train; không chỉnh theo điểm TESTpub hay điểm máy chủ.
+implementation:
+  alpha_op: 0.0001            # tỷ lệ dương tính giả mục tiêu của ngưỡng, Công thức (9)
+  weight_decay: 0.0001        # của AdamW
+  dice_eps: 0.000001          # epsilon trong Công thức (5)
+  hann_floor: 0.001           # chặn dưới cửa sổ Hann để điểm sát rìa ảnh vẫn có trọng số
+  normal_tiles_per_epoch: 1024    # số ô bình thường mỗi epoch, bằng số ô có lỗi
+  boundary_probability: 0.5   # tỷ lệ lỗi đặt gần biên ảnh (phần còn lại ở bên trong)
+  boundary_px: 128            # "gần biên" = trong phạm vi vùng ngữ cảnh phải đệm
+  synthetic_seed: 6           # seed của ISVL++
+  dev_seed: 123               # seed của ISVL++
+  dev_soft_blur: 0.7          # xác suất làm mềm rìa mask trộn, theo ISVL++
+  illumination: {probability: 0.5, brightness: [0.9, 1.1], contrast: [0.9, 1.1], gradient: 0.08}
+  inference_tile_batch: 32    # chỉ ảnh hưởng tốc độ và VRAM

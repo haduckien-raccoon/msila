@@ -1,47 +1,21 @@
-
-# ==========================================
-# MS-ILA local datasets
-# ==========================================
-
-src/data/*/train/
-src/data/*/validation/
-src/data/*/test_public/
-src/data/*/test_private/
-src/data/*/test_private_mixed/
-
-*.tar.gz
-*.zip
-
-# ==========================================
-# Model checkpoints / weights
-# ==========================================
-
-*.pth
+# Dữ liệu, trọng số, kết quả: KHÔNG đưa lên GitHub (chỉ giữ README hướng dẫn)
+/data/*
+!/data/README.md
+/weights/*
+!/weights/README.md
+/third_party
+/runs
+/submissions
+/outputs
+/tests/artifacts/
 *.pt
-*.ckpt
-*.safetensors
+*.pth
+*.tar.gz
 
-# ==========================================
-# Python cache
-# ==========================================
-
+# Python / hệ điều hành
 __pycache__/
 *.py[cod]
 .pytest_cache/
 .ipynb_checkpoints/
-
-# ==========================================
-# OS / editor temporary files
-# ==========================================
-
-.DS_Store
-*.swp
-*.swo
-
-# ==========================================
-# Local runtime folders
-# ==========================================
-
-msila_archives/
 .venv/
-tests/artifacts/
+.DS_Store
