@@ -27,7 +27,7 @@ paper:
   dev_area: [0.001, 0.1]      # Mục IV-B
   max_fpr: 0.05               # Công thức (11)
 
-# Chi tiết triển khai mà paper KHÔNG ghi giá trị. Xem mục "Paper chưa nêu" trong README.
+# Chi tiết triển khai mà paper KHÔNG ghi giá trị.
 # Phải chốt trước khi train; không chỉnh theo điểm TESTpub hay điểm máy chủ.
 implementation:
   alpha_op: 0.0001            # tỷ lệ dương tính giả mục tiêu của ngưỡng, Công thức (9)
